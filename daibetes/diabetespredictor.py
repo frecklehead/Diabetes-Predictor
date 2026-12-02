@@ -10,7 +10,6 @@ import numpy as np
 import pickle
 import streamlit as st
 import os
-import sklearn  # Ensure sklearn is imported
 
 # Define the model path (this file lives in daibetes/, next to model/)
 model_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'model', 'trained_model.sav')
@@ -51,29 +50,26 @@ def prediction(input):
 def main():
     st.title('Diabetes Predictor')
     
-    # Input fields
-    Pregnancy = st.text_input('Pregnancies')
-    Glucose = st.text_input('Glucose')
-    BloodPressure = st.text_input('Blood Pressure')
-    SkinThickness = st.text_input('Skin Thickness')
-    Insulin = st.text_input('Insulin')
-    BMI = st.text_input('BMI')
-    DiabetesPedigreeFunction = st.text_input('Diabetes Pedigree Function')
-    Age = st.text_input('Age')
-    
-    diagnosis = ''
-    
-    # Button for Prediction
+    # Input fields. number_input only accepts numbers, so the feature vector
+    # is always well formed.
+    Pregnancy = st.number_input('Pregnancies', min_value=0, step=1, value=1)
+    Glucose = st.number_input('Glucose', min_value=0.0, value=120.0)
+    BloodPressure = st.number_input('Blood Pressure', min_value=0.0, value=70.0)
+    SkinThickness = st.number_input('Skin Thickness', min_value=0.0, value=20.0)
+    Insulin = st.number_input('Insulin', min_value=0.0, value=80.0)
+    BMI = st.number_input('BMI', min_value=0.0, value=25.0)
+    DiabetesPedigreeFunction = st.number_input('Diabetes Pedigree Function', min_value=0.0, value=0.5)
+    Age = st.number_input('Age', min_value=0, step=1, value=30)
+
+    # Only render a result banner after the user asks for a prediction.
     if st.button('Diabetes Prediction Result'):
         try:
             inputs = [Pregnancy, Glucose, BloodPressure, SkinThickness, Insulin, BMI, DiabetesPedigreeFunction, Age]
-            diagnosis = prediction(inputs)
+            st.success(prediction(inputs))
         except ValueError as e:
             st.error(f"Invalid input: {e}")
         except Exception as e:
             st.error(f"An error occurred: {e}")
-            
-    st.success(diagnosis)
 
 if __name__ == '__main__':
     main()
