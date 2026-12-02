@@ -1,19 +1,28 @@
 # -*- coding: utf-8 -*-
-import numpy as np
+"""Run a single prediction from the command line."""
+
 import pickle
+from pathlib import Path
 
-model= pickle.load(open('/home/frecklehead/Desktop/daibetes/trained_model.sav','rb'))
-input=(6,148,72,35,	0,33.6,0.627,50	)
-# changing to a numpy array
-imput_data_as_numpy_array=np.asarray(input)
-# reshape the array as we are predicting for one instance
-input_data_reshaped=imput_data_as_numpy_array.reshape(1,-1)
-#standardize the input
+import numpy as np
+
+MODEL_PATH = Path(__file__).resolve().parent / "trained_model.sav"
 
 
-prediction=model.predict(input_data_reshaped)
-print(prediction)
-if(prediction[0]==0):
- print('the person is not diabetic')
-else:
- print('the person is diabetic')
+def main() -> None:
+    with MODEL_PATH.open("rb") as model_file:
+        model = pickle.load(model_file)
+
+    # Pregnancies, Glucose, BloodPressure, SkinThickness,
+    # Insulin, BMI, DiabetesPedigreeFunction, Age
+    features = (6, 148, 72, 35, 0, 33.6, 0.627, 50)
+    prediction = model.predict(np.asarray(features).reshape(1, -1))
+
+    if prediction[0] == 0:
+        print("The person is not diabetic")
+    else:
+        print("The person is diabetic")
+
+
+if __name__ == "__main__":
+    main()

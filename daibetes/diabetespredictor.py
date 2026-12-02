@@ -12,8 +12,8 @@ import streamlit as st
 import os
 import sklearn  # Ensure sklearn is imported
 
-# Define the model path
-model_path = os.path.join(os.path.dirname(__file__), 'diabetes', 'model', 'trained_model.sav')
+# Define the model path (this file lives in daibetes/, next to model/)
+model_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'model', 'trained_model.sav')
 
 # Load the model
 try:
